@@ -3,7 +3,16 @@ import { User } from "../types";
 
 // Function that verifies if a user has all required attributes
 export function verifyUser(user: User | null | undefined): User | string[] {
-    // TODO: Implement logic to check for missing properties and return either the user object or an array of missing properties
-    return []; // Placeholder return statement
+    const missing: string[] = [];
+
+    if (!user) missing.push("userData");
+    if (!user?.id) missing.push("id");
+    if (!user?.name) missing.push("name");
+    if (!user?.address) missing.push("address");
+    if (!user?.address?.street) missing.push("street");
+    if (!user?.address?.city) missing.push("city");
+
+    return missing.length === 0 ? (user as User) : missing;
 }
 
+export default verifyUser;
